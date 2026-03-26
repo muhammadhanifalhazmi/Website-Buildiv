@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buildiv - Smart Building Solutions</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00c853;
+            --secondary-color: #e8f5e9;
+            --dark-color: #333;
+            --light-color: #fff;
+        }
+
+        .floating {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+    
+        .fab-icon {
+            margin-top: 16px;
+        }
+        .float i:hover{
+            color: #F8DE22;
+        }
+        .float a:hover{
+            color: #F8DE22;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: var(--secondary-color);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand img {
+            height: 60px;
+        }
+        
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+        
+        .contact-btn {
+            background-color: var(--primary-color);
+            color: white !important;
+            border-radius: 25px;
+            padding: 8px 20px !important;
+        }
+        
+        /* Hero Section */
+        .parallax {
+            background-image: url('assets/bg5.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 320px 0;
+            position: relative;
+            background-attachment: fixed;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            color: #ffffff;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .hero h4 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+        
+        .hero-btn {
+            background-color: white;
+            color: var(--dark-color);
+            border: 2px solid var(--dark-color);
+            border-radius: 25px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+       
+        
+        .hero-btn:hover {
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+        }
+        
+        .about h2 {
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        
+        .about-logo {
+            max-width: 450px;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .services h2 {
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        
+        .service-card {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        
+        .service-card h5 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Team Section */
+        .team {
+            padding: 80px 0;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .team h2 {
+            font-weight: 700;
+            margin-bottom: 40px;
+            font-size: 40px;
+        }
+        
+        .team-member {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .team-member img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid white;
+        }
+        
+        .team-member h5 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .team-member p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            padding: 80px 0;
+        }
+        
+        .faq h2 {
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(0,0,0,.125);
+        }
+        
+        /* Office Section */
+        .office {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .office h2 {
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        
+        .office-address {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .office-map img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 80px 0 40px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .footer-logo {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo img {
+            height: 240px;
+            width: 250px;
+        }
+        
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .footer ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer ul li a:hover {
+            opacity: 0.8;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: opacity 0.3s;
+        }
+        
+        .social-icons a:hover {
+            opacity: 0.8;
+        }
+        
+        .contact-form {
+            display: flex;
+        }
+        
+        .contact-form input {
+            flex-grow: 1;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .contact-form button {
+            background-color: white;
+            border: none;
+            color: var(--primary-color);
+            padding: 10px 15px;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .copyright {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/logo.png" alt="Buildiv Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Service</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#team">Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link contact-btn" href="#contact">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero parallax" id="home">
+        <div class="container py-5 text-center">
+            
+                    <h1>Build Your Future With AI And IoT Technology</h1>
+                    <h4>We will help you realise a more modern future to support your increased production.</h4>
+                    <a href="#about" class="btn hero-btn">Find Out More</a>
+              
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="text-center">About Us</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-12">
+                    <h3 class="about-text text-center">
+                        Our AI and IoT-powered smart building service platform integrates intelligent automation, energy efficiency, and optimal security systems for building operations. <br> 
+                        This integrated solution enhances productivity, reduces operational costs, and creates a safer, more comfortable work environment.  <br>
+                        Real-time monitoring and control of building systems ensure optimal performance and responsiveness to changing conditions.  Ultimately, we deliver more efficient, secure, and sustainable buildings.</h3>
+                    <hr>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="text-center">Services</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <img src="assets/service1.png" alt="Consulting Service">
+                        <h5>Consulting Service</h5>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <img src="assets/service2.png" alt="Project Based System">
+                        <h5>Project Based System</h5>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <img src="assets/service3.png" alt="Subscription Based Platform">
+                        <h5>Subscription Based Platform</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <h2 class="text-center">Our Team</h2>
+            <h5 class="text-center">Here is the initiator of the establishment of Buldiv until now</h5><br><br><br><br><br>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <img src="assets/muchlis.png" alt="Team Member">
+                        <h5>Thoriqul Muchlissin</h5>
+                        <p>Chief Executive Officer</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <img src="assets/mamad.png" alt="Team Member">
+                        <h5>Muhammad Rizal</h5>
+                        <p>Chief Technology Officer</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <img src="assets/hanip.png" alt="Team Member">
+                        <h5>Muhammad Hanif Al Hazmi</h5>
+                        <p>Chief Creative Officer</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-member">
+                        <img src="assets/fahmi.png" alt="Team Member">
+                        <h5>Fahmi Wahyu Alifian</h5>
+                        <p>Chief Operating Officer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="text-center">Frequently Asked Questions</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    <strong>What is your smart building platform, and how does it work?</strong>
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our platform integrates AI and IoT technologies to optimize building operations. 
+                                    It connects various building systems (HVAC, lighting, security, etc.) to a central system, allowing for real-time monitoring, automated control, and predictive maintenance. 
+                                    AI algorithms analyze data to identify inefficiencies and optimize energy consumption, security protocols, and overall building performance.
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    <strong>How does your platform improve energy efficiency?</strong>
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our platform uses AI to analyze energy usage patterns and automatically adjust building systems (like HVAC and lighting) based on occupancy, weather conditions, and time of day. 
+                                    This reduces energy waste and lowers utility bills. Predictive maintenance features also help prevent equipment failures that can lead to increased energy consumption.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    <strong>What security features are included in your platform?</strong>
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our platform incorporates advanced security features, including real-time monitoring of security systems (cameras, access control, etc.), intrusion detection, and automated alerts. 
+                                    AI-powered anomaly detection identifies unusual activity and promptly notifies relevant personnel. Access control is managed centrally, enhancing security and simplifying user management.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    <strong>What kind of support do you offer?</strong>
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We provide comprehensive support, including 24/7 monitoring, remote troubleshooting, and on-site assistance. Our team of experts is available to answer your questions and provide technical support. 
+                                    We also offer regular software updates and ongoing training to ensure you get the most out of our platform.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <hr>
+
+    <!-- Office Section -->
+    <section class="office" id="office">
+        <div class="container">
+            <br><br>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="office-address">
+                        <h2>Office Address :</h2>
+                        <h6>Politeknik Elektronika,
+                        Jl. Raya ITS, Keputih,<br>
+                        Kec. Sukolilo,
+                        Surabaya,
+                        Jawa Timur
+                        60111</h6><br><br>
+                        <h2>Work Time :</h2>
+                        <h6>Monday - Thrusday : <strong><span>08:00 - 16:00</span></strong><br><br>
+                            Friday : <strong><span>08:00 - 13:00</span></strong><br><br>
+                            Saturday - Sunday : <strong><span>Close</span></strong>
+                        </h6>
+                    </div>
+                </div>
+                <div class="col-md-6 map-container">
+                    <div id="map"><div class="mb-6 container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d909.2430041751471!2d112.79360754554914!3d-7.276433980140686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fa10ebfbf931%3A0x2eb0a9059e0c4559!2sPusat%20Unggulan%20Teknologi%20PENS!5e1!3m2!1sid!2sid!4v1740657095439!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                     </div></div>
+                  </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-logo">
+                        <img src="assets/logo2.png" alt="Buildiv Logo">
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#">Partnership</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="#services">Consulting</a></li>
+                        <li><a href="#services">Project Based System</a></li>
+                        <li><a href="#services">Subscription Based Platform</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Follow Us</h5>
+                    <div class="social-icons mb-4">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <h5>Contact Us</h5>
+                    <div class="contact-form">
+                        <input type="email" placeholder="Email address">
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p>&copy; 2023 Buildiv. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <section class="float">
+        <a href="https://wa.me/628819485228?text=Hi%20Qiscus" class="floating" target="_blank">
+           <i class="fab fa-whatsapp fab-icon"></i>
+       </a>
+       </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+        
+        // Add active class to nav items when scrolling
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    
+</body>
+</html>
